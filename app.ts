@@ -132,3 +132,160 @@ function findCourseByTeacher(teacher: string): Course[] {
 function getFreeCourses(): Course[] {
   return courses.filter((course) => course.price === undefined);
 }
+
+
+
+//1
+let user:[string, number];
+user = ["Yahyo", 34]
+
+let user1:[string, number];
+user1 = ["Yahyo", 34]
+
+let user2: [string, number];
+user2 = ["Yahyo", 34];
+
+
+
+//2
+
+let location: [latitude: number, longtitude: number];
+location = [23,34];
+
+
+//6
+
+type Product = { name: string, quantity: number };
+const product: Product = { name:"Phone", quantity: 32 }
+
+interface Book {
+  name: string, 
+  author: string, 
+  page: number
+}
+
+
+//3
+type Products = { name: string, price: number, quantity: number };
+const products1: Products = { name: "computer", price: 349999, quantity: 43 };
+const products2: Products = { name: "clothes", price: 345, quantity: 23 };
+const products3: Products = { name: "books", price: 334, quantity: 34 };
+
+//4
+
+let role: "admin" | "user" | "teacher"
+role = "admin"
+role = "user"
+role = "teacher"
+
+//5
+
+enum Role { Pending, Success, Cancelled }
+const r: Role = Role.Pending
+const r1: Role = Role.Success
+const r2: Role = Role.Cancelled
+
+//7
+function showData<T>(data: T): T {
+  console.log(data);
+  return data;
+}
+
+showData<string>("Salom TypeScript");
+showData<number>(2026);
+showData<boolean>(true);
+
+//8
+class Student {
+  public name: string;
+  public age: number;
+
+  constructor(name: string, age: number) {
+    this.name = name;
+    this.age = age;
+  }
+}
+
+const student = new Student("Ali", 20);
+console.log(student.name);
+console.log(student.age);
+
+//9
+class Employee {
+  public readonly id: number;
+  protected salary: number;
+  private password: string;
+
+  constructor(id: number, salary: number, password: string) {
+    this.id = id;
+    this.salary = salary;
+    this.password = password;
+  }
+}
+
+class Manager extends Employee {
+  testProtected() {
+    console.log(this.salary);
+  }
+}
+
+const emp = new Employee(1, 5000, "1234");
+console.log(emp.id);
+
+//10
+
+enum Subject {
+    Math = "Matematika",
+    Physics = "Fizika",
+    English = "Ingliz tili"
+}
+
+type TeacherInfo<T> = {
+    id: number;
+    name: string;
+    subject: T;
+};
+
+class Teacher {
+    public readonly id: number;
+    public name: string;
+    protected subject: Subject;
+
+    constructor(id: number, name: string, subject: Subject) {
+        this.id = id;
+        this.name = name;
+        this.subject = subject;
+    }
+
+    public getSubject(): Subject {
+        return this.subject;
+    }
+}
+
+function printTeacherDetails<T extends Teacher>(teacher: T): TeacherInfo<Subject> {
+    const info: TeacherInfo<Subject> = {
+        id: teacher.id,
+        name: teacher.name,
+        subject: teacher.getSubject()
+    };
+    console.log(`${info.id} - ${info.name} - ${info.subject}`);
+    return info;
+}
+
+const teacher1 = new Teacher(1, "Abdulloh", Subject.Math);
+const teacher2 = new Teacher(2, "Yahyo", Subject.English);
+const teacher3 = new Teacher(3, "Jasur ", Subject.Physics);
+
+printTeacherDetails(teacher1);
+printTeacherDetails(teacher2);
+printTeacherDetails(teacher3);
+
+
+
+
+
+
+
+
+
+
